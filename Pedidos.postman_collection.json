@@ -1,0 +1,146 @@
+{
+	"info": {
+		"_postman_id": "b28e3406-53d7-4e51-b12c-45074bc0fe60",
+		"name": "Pedidos",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "39789209"
+	},
+	"item": [
+		{
+			"name": "Crear Customer",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"name\": \"Juan Pérez\",\r\n  \"email\": \"juan.perez@example.com\",\r\n  \"membership\": \"gold\",\r\n  \"address\": {\r\n    \"street\": \"Calle Falsa 123\",\r\n    \"city\": \"Madrid\",\r\n    \"country\": \"Spain\"\r\n  },\r\n  \"isActive\": true\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{domain}}/customers",
+					"host": [
+						"{{domain}}"
+					],
+					"path": [
+						"customers"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Process Order Pipeline",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"customerId\": \"78665993-09d4-4098-a023-9267e689eda1\",\r\n  \"items\": [\r\n    {\r\n      \"productId\": \"prod1\",\r\n      \"quantity\": 2,\r\n      \"unitPrice\": 10.50,\r\n      \"totalPrice\": 21.00\r\n    },\r\n    {\r\n      \"productId\": \"prod2\", \r\n      \"quantity\": 1,\r\n      \"unitPrice\": 15.00,\r\n      \"totalPrice\": 15.00\r\n    }\r\n  ],\r\n  \"subtotal\": 36.00,\r\n  \"discounts\": [],\r\n  \"taxes\": 3.60,\r\n  \"shipping\": 5.00,\r\n  \"total\": 44.60,\r\n  \"status\": \"pending\",\r\n  \"createdAt\": \"2023-10-01T10:30:00.000Z\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{domain}}/orders/process",
+					"host": [
+						"{{domain}}"
+					],
+					"path": [
+						"orders",
+						"process"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get Order Pipeline",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{domain}}/orders/{{id}}/status",
+					"host": [
+						"{{domain}}"
+					],
+					"path": [
+						"orders",
+						"{{id}}",
+						"status"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Aviable Pipelines",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"customerId\": \"02c3f413-c763-48b0-bc16-7610f0da2563\",\r\n  \"items\": [\r\n    {\r\n      \"productId\": \"prod1\",\r\n      \"quantity\": 2\r\n    },\r\n    {\r\n      \"productId\": \"prod2\",\r\n      \"quantity\": 1\r\n    }\r\n  ],\r\n  \"status\": \"pending\",\r\n  \"createdAt\": \"2023-10-01T00:00:00.000Z\"\r\n}"
+				},
+				"url": {
+					"raw": "{{domain}}/pipeline/config",
+					"host": [
+						"{{domain}}"
+					],
+					"path": [
+						"pipeline",
+						"config"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Pipeline Config",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "\r\n    [\"CustomerValidationFilter\"]\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{domain}}/pipeline/config",
+					"host": [
+						"{{domain}}"
+					],
+					"path": [
+						"pipeline",
+						"config"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
